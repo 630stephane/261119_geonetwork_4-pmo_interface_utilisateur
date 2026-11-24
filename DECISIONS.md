@@ -1,5 +1,11 @@
 # AGENDA des DECISIONS
 
+## 2026-11-24 : intégrer les facettes INSPIRE et thématique
+- Changement : ajout des facettes : "th_thematiques.default" et "th_type.default" dans "search" / "facetConfig" après "resourceType"
+- Pourquoi : Pas de possibilité de filtrer avec ces facettes dans la recherche
+- Résultat : Non fonctionnel
+    
+
 ## 2026-11-24 : menu carte retiré
 - Changement : suppression de "gn-map-menu" dans header.topCustomMenu
 - Pourquoi : la carte est désactivée (map.enabled: false), l'entrée menait nulle part
