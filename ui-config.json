@@ -1,0 +1,398 @@
+{
+  "mods": {
+    "search": {
+      "facetConfig": {
+        "resourceType": {
+          "terms": {
+            "field": "resourceType"
+          },
+          "meta": {
+            "decorator": {
+              "type": "icon",
+              "prefix": "fa fa-fw gn-icon-"
+            }
+          }
+        },
+        "cl_spatialRepresentationType.key": {
+          "terms": {
+            "field": "cl_spatialRepresentationType.key",
+            "size": 10
+          }
+        },
+        "format": {
+          "terms": {
+            "field": "format"
+          },
+          "meta": {
+            "collapsed": true
+          }
+        },
+        "availableInServices": {
+          "filters": {
+            "filters": {
+              "availableInViewService": {
+                "query_string": {
+                  "query": "+linkProtocol:/OGC:WMS.*/"
+                }
+              },
+              "availableInDownloadService": {
+                "query_string": {
+                  "query": "+linkProtocol:/OGC:WFS.*/"
+                }
+              }
+            }
+          },
+          "meta": {
+            "decorator": {
+              "type": "icon",
+              "prefix": "fa fa-fw ",
+              "map": {
+                "availableInViewService": "fa-globe",
+                "availableInDownloadService": "fa-download"
+              }
+            }
+          }
+        },
+        "th_gemet_tree.key": {
+          "terms": {
+            "field": "th_gemet_tree.key",
+            "size": 100,
+            "order": {
+              "_key": "asc"
+            },
+            "include": "[^^]+^?[^^]+"
+          }
+        },
+        "th_httpinspireeceuropaeumetadatacodelistPriorityDataset-PriorityDataset_tree.default": {
+          "terms": {
+            "field": "th_httpinspireeceuropaeumetadatacodelistPriorityDataset-PriorityDataset_tree.default",
+            "size": 100,
+            "order": {
+              "_key": "asc"
+            }
+          }
+        },
+        "th_httpinspireeceuropaeutheme-theme_tree.key": {
+          "terms": {
+            "field": "th_httpinspireeceuropaeutheme-theme_tree.key",
+            "size": 34
+          },
+          "meta": {
+            "decorator": {
+              "type": "icon",
+              "prefix": "fa fa-fw gn-icon iti-",
+              "expression": "http://inspire.ec.europa.eu/theme/(.*)"
+            }
+          }
+        },
+        "tag": {
+          "terms": {
+            "field": "tag.${aggLang}",
+            "include": ".*",
+            "size": 10
+          },
+          "meta": {
+            "caseInsensitiveInclude": true
+          }
+        },
+        "th_regions_tree.default": {
+          "terms": {
+            "field": "th_regions_tree.default",
+            "size": 100,
+            "order": {
+              "_key": "asc"
+            }
+          }
+        },
+        "resolutionScaleDenominator": {
+          "histogram": {
+            "field": "resolutionScaleDenominator",
+            "interval": 10000,
+            "keyed": true,
+            "min_doc_count": 1
+          },
+          "meta": {
+            "collapsed": true
+          }
+        },
+        "creationYearForResource": {
+          "histogram": {
+            "field": "creationYearForResource",
+            "interval": 5,
+            "keyed": true,
+            "min_doc_count": 1
+          },
+          "meta": {
+            "collapsed": true
+          }
+        },
+        "OrgForResource": {
+          "terms": {
+            "field": "OrgForResourceObject.${aggLang}",
+            "include": ".*",
+            "size": 20
+          },
+          "meta": {
+            "caseInsensitiveInclude": true
+          }
+        },
+        "cl_maintenanceAndUpdateFrequency.key": {
+          "terms": {
+            "field": "cl_maintenanceAndUpdateFrequency.key",
+            "size": 10
+          },
+          "meta": {
+            "collapsed": true
+          }
+        }
+      }
+    },
+    "home": {
+      "facetConfig": {
+        "th_thematiques.default": {
+          "terms": {
+            "field": "th_thematiques.default",
+            "size": 100,
+            "order": {
+              "_key": "asc"
+            }
+          }
+        },
+        "th_type.default": {
+          "terms": {
+            "field": "th_type.default",
+            "size": 100,
+            "order": {
+              "_key": "asc"
+            }
+          }
+        }
+      },
+      "enabled": true,
+      "showMosaic": false,
+      "info": [
+        {
+          "type": "search",
+          "title": "lastRecords",
+          "active": true,
+          "params": {
+            "isTemplate": "n",
+            "sortBy": "createDate",
+            "sortOrder": "desc",
+            "from": 1,
+            "to": 12
+          }
+        },
+        {
+          "type": "search",
+          "title": "preferredRecords",
+          "params": {
+            "isTemplate": "n",
+            "sortBy": "popularity",
+            "sortOrder": "desc",
+            "from": 1,
+            "to": 12
+          }
+        },
+        {
+          "type": "featuredUserSearches"
+        }
+      ]
+    },
+    "editor": {
+      "facetConfig": {
+        "resourceType": {
+          "terms": {
+            "field": "resourceType"
+          },
+          "meta": {
+            "decorator": {
+              "type": "icon",
+              "prefix": "fa fa-fw gn-icon-"
+            }
+          }
+        },
+        "mdStatus": {
+          "terms": {
+            "field": "statusWorkflow",
+            "size": 20
+          },
+          "meta": {
+            "field": "statusWorkflow"
+          }
+        },
+        "cl_status.key": {
+          "terms": {
+            "field": "cl_status.key",
+            "size": 15
+          }
+        },
+        "valid": {
+          "terms": {
+            "field": "valid",
+            "size": 10
+          }
+        },
+        "valid_inspire": {
+          "terms": {
+            "field": "valid_inspire",
+            "size": 10
+          },
+          "meta": {
+            "collapsed": true
+          }
+        },
+        "sourceCatalogue": {
+          "terms": {
+            "field": "sourceCatalogue",
+            "size": 100,
+            "include": ".*"
+          },
+          "meta": {
+            "orderByTranslation": true,
+            "filterByTranslation": true,
+            "displayFilter": true,
+            "collapsed": true
+          }
+        },
+        "groupOwner": {
+          "terms": {
+            "field": "groupOwner",
+            "size": 200,
+            "include": ".*"
+          },
+          "meta": {
+            "orderByTranslation": true,
+            "filterByTranslation": true,
+            "displayFilter": true,
+            "collapsed": true
+          }
+        },
+        "recordOwner": {
+          "terms": {
+            "field": "recordOwner",
+            "size": 5,
+            "include": ".*"
+          },
+          "meta": {
+            "collapsed": true
+          }
+        },
+        "isPublishedToAll": {
+          "terms": {
+            "field": "isPublishedToAll",
+            "size": 2
+          },
+          "meta": {
+            "decorator": {
+              "type": "icon",
+              "prefix": "fa fa-fw ",
+              "map": {
+                "false": "fa-lock",
+                "true": "fa-lock-open"
+              }
+            }
+          }
+        },
+        "groupPublishedId": {
+          "terms": {
+            "field": "groupPublishedId",
+            "size": 200,
+            "include": ".*"
+          },
+          "meta": {
+            "orderByTranslation": true,
+            "filterByTranslation": true,
+            "displayFilter": true,
+            "collapsed": true
+          }
+        },
+        "documentStandard": {
+          "terms": {
+            "field": "documentStandard",
+            "size": 10
+          },
+          "meta": {
+            "collapsed": true
+          }
+        },
+        "isHarvested": {
+          "terms": {
+            "field": "isHarvested",
+            "size": 2
+          },
+          "meta": {
+            "collapsed": true,
+            "decorator": {
+              "type": "icon",
+              "prefix": "fa fa-fw ",
+              "map": {
+                "false": "fa-folder",
+                "true": "fa-cloud"
+              }
+            }
+          }
+        },
+        "isTemplate": {
+          "terms": {
+            "field": "isTemplate",
+            "size": 5
+          },
+          "meta": {
+            "collapsed": true,
+            "decorator": {
+              "type": "icon",
+              "prefix": "fa fa-fw ",
+              "map": {
+                "n": "fa-file-text",
+                "y": "fa-file"
+              }
+            }
+          }
+        }
+      },
+      "isUserRecordsOnly": false,
+      "fluidEditorLayout": true,
+      "createPageTpl": "../../catalog/templates/editor/new-metadata-horizontal.html",
+      "editorIndentType": "gn-indent-default"
+    },
+    "header": {
+      "languages": {
+        "fre": "fr"
+      },
+      "enabled": true,
+      "isLogoInHeader": false,
+      "showGNName": true,
+      "logoInHeaderPosition": "right",
+      "isHeaderFixed": false,
+      "topCustomMenu": [
+        "gn-site-name-menu",
+        "gn-portal-switcher",
+        "gn-search-menu",
+        "gn-map-menu",
+        "gn-contribute-menu",
+        "gn-admin-menu"
+      ]
+    },
+    "global": {
+      "timezone": "Europe/Paris"
+    },
+    "footer": {
+      "showSocialBarInFooter": false,
+      "footerCustomMenu": []
+    },
+    "map": {
+      "enabled": false
+    },
+    "cookieWarning": {
+      "enabled": true,
+      "cookieWarningMoreInfoLink": "",
+      "cookieWarningRejectLink": ""
+    }
+  },
+  "langDetector": {
+    "fromHtmlTag": false,
+    "regexp": "^(?:/.+)?/.+/([a-z]{2,3})/.+",
+    "default": "fre"
+  }
+}
