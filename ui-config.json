@@ -13,19 +13,19 @@
             }
           }
         },
-        "th_thematiques.default": {
-          "terms": {
-            "field": "th_thematiques.default",
-            "size": 100,
-            "order": { "_key": "asc" }
-            }
+"th_thematiques_tree.default": {
+  "terms": {
+    "field": "th_thematiques_tree.default",
+    "size": 100,
+    "order": { "_key": "asc" }
+  }
         },
-        "th_type.default": {
-          "terms": {
-            "field": "th_type.default",
-            "size": 100,
-            "order": { "_key": "asc" }
-          }
+"th_types_tree.default": {
+  "terms": {
+    "field": "th_types_tree.default",
+    "size": 100,
+    "order": { "_key": "asc" }
+  }
         },
         "cl_spatialRepresentationType.key": {
           "terms": {
@@ -163,24 +163,20 @@
     },
     "home": {
       "facetConfig": {
-        "th_thematiques.default": {
-          "terms": {
-            "field": "th_thematiques.default",
-            "size": 100,
-            "order": {
-              "_key": "asc"
-            }
-          }
-        },
-        "th_type.default": {
-          "terms": {
-            "field": "th_type.default",
-            "size": 100,
-            "order": {
-              "_key": "asc"
-            }
-          }
-        }
+  "th_thematiques_tree.default": {
+    "terms": {
+      "field": "th_thematiques_tree.default",
+      "size": 100,
+      "order": { "_key": "asc" }
+    }
+  },
+  "th_types_tree.default": {
+    "terms": {
+      "field": "th_types_tree.default",
+      "size": 100,
+      "order": { "_key": "asc" }
+    }
+  }
       },
       "enabled": true,
       "showMosaic": false,
